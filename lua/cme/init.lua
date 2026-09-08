@@ -222,8 +222,8 @@ function CME.compile(opts, conf)
         opts = opts or {}
         conf = conf or {}
 
-        local raw_args, cmd = H.resolve_cmd(opts)
-        if not raw_args then
+        local cmd = H.resolve_cmd(opts)
+        if not cmd then
                 return
         end
 
@@ -616,17 +616,16 @@ end
 ---
 ---@param opts { args: string? } Command options.
 ---
----@return string?, string? # raw_args, expanded cmd; nil if unavailable.
+---@return string? # Expanded cmd; nil if unavailable.
 function H.resolve_cmd(opts)
         -- resolve the command string from args or history
         local raw_args = (opts.args and opts.args ~= "") and opts.args or H.state.last_cmd
         if not raw_args or raw_args == "" then
                 vim.notify("Command required", vim.log.levels.ERROR, { title = "cme" })
-                return nil, nil
+                return nil
         end
 
-        local cmd = CME.config.shell_expand and vim.fn.expandcmd(raw_args) or raw_args
-        return raw_args, cmd
+        return CME.config.shell_expand and vim.fn.expandcmd(raw_args) or raw_args
 end
 
 ---@private
@@ -830,8 +829,8 @@ end
 ---
 --- Checks blacklist, cwd, and focus guards before triggering recompilation.
 ---
----@param opts { args: string? } Command options.
----@param conf cme.RunConf Per-run configuration.
+---@param opts { args: string?, bang: boolean? }? Command options.
+---@param conf cme.RunConf? Per-run configuration.
 ---
 ---@return fun(data: { match: string }) # Autocommand callback.
 function H.on_save(opts, conf)
