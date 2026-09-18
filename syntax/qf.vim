@@ -4,12 +4,12 @@
 " Last Change:	2026-06-31
 
 if exists("b:current_syntax")
-        finish
+    finish
 endif
 
 " fall through if user didn't opt-in to the custom quickfixtextfunc
 if exists("g:cme") && get(g:cme, "qf_format", 1) == 0
-        finish
+    finish
 endif
 
 syn clear
@@ -45,4 +45,4 @@ hi def link qfSeparator3 Delimiter
 
 let b:current_syntax = "qf"
 
-" vim: ts=8
+" vim: ts=4

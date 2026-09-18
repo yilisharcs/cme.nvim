@@ -103,8 +103,8 @@ Fields ~
     Default:
 >lua
     {
-            ["%f:%l:%c:%m,%f:%l:%m"] = { "grep", "rg" },
-            ["%f::0,%l"] = { "find", "fd" },
+        ["%f:%l:%c:%m,%f:%l:%m"] = { "grep", "rg" },
+        ["%f::0,%l"] = { "find", "fd" },
     }
 <
 
@@ -117,17 +117,17 @@ Fields ~
     Default:
 >lua
     {
-            -- Appends flags to ensure output matches the efm above
-            find = "-printf '%p::0\\n'",
-            -- Conditional: only appends flags if user omitted them
-            -- Whitespace prefix on the return value is handled here
-            fd = function(cmd)
-                    if not cmd:match("--format") then
-                            return cmd .. ' --format="{}::0"'
-                    else
-                            return cmd
-                    end
-            end,
+        -- Appends flags to ensure output matches the efm above
+        find = "-printf '%p::0\\n'",
+        -- Conditional: only appends flags if user omitted them
+        -- Whitespace prefix on the return value is handled here
+        fd = function(cmd)
+            if not cmd:match("--format") then
+                return cmd .. ' --format="{}::0"'
+            else
+                return cmd
+            end
+        end,
     }
 <
 
@@ -140,21 +140,21 @@ Usage ~
 >lua
     ---@type cme.Opts
     vim.g.cme = {
-            shell = "nu",
-            shell_flags = { "-m", "psql" },
-            shell_expand = false,
-            interrupt = false,
-            qf_format = false,
-            qf_pad = 26,
-            efm_rules = {
-                    ["buffer"] = { "just" },
-            },
-            modifiers = {
-                    ls = "-la",
-            },
-            syntax = {
-                    git = { "git" },
-            },
+        shell = "nu",
+        shell_flags = { "-m", "psql" },
+        shell_expand = false,
+        interrupt = false,
+        qf_format = false,
+        qf_pad = 26,
+        efm_rules = {
+            ["buffer"] = { "just" },
+        },
+        modifiers = {
+            ls = "-la",
+        },
+        syntax = {
+            git = { "git" },
+        },
     }
 <
 ------------------------------------------------------------------------------

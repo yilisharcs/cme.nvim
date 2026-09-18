@@ -10,7 +10,7 @@ Using Neovim's built-in package manager:
 
 ```lua
 vim.pack.add({
-        src = "https://github.com/yilisharcs/cme.nvim",
+    src = "https://github.com/yilisharcs/cme.nvim",
 })
 ```
 
@@ -18,16 +18,16 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-        "yilisharcs/cme.nvim",
-        init = function()
-                vim.g.cme = { --[[ config goes here ]] }
-        end
-        specs = { {
-                "https://github.com/nvim-lualine/lualine.nvim",
-                optional = true,
-                -- Fixes the small delay on `on_exit` updates
-                opts = { options = { refresh = { statusline = 16 } } },
-        } },
+    "yilisharcs/cme.nvim",
+    init = function()
+        vim.g.cme = { --[[ config goes here ]] }
+    end
+    specs = { {
+        "https://github.com/nvim-lualine/lualine.nvim",
+        optional = true,
+        -- Fixes the small delay on `on_exit` updates
+        opts = { options = { refresh = { statusline = 16 } } },
+    } },
 }
 ```
 
@@ -95,46 +95,46 @@ Leverage built-in `quickfix` features to improve your workflow:
 ```lua
 ---@type cme.Opts
 vim.g.cme = {
-        -- Preferred user shell.
-        shell = vim.o.shell,
-        -- Extra flags to pass to the shell.
-        shell_flags = {},
-        -- Expand wildcard characters.
-        shell_expand = true,
-        -- Enable SIGTERM <C-c> for the quickfix window.
-        interrupt = true,
-        -- Enable the custom |quickfixtextfunc| and |syntax|.
-        -- 
-        -- WARNING: The conceal extmarks used for filename truncation can cause
-        --          the cursor to behave erratically, jumping left and right as
-        --          the length of the concealed region changes.
-        qf_format = true,
-        -- Width for filename padding and conceal truncation.
-        qf_pad = 34,
-        -- Map errorformat to a list of commands.
-        efm_rules = {
-                ["%f:%l:%c:%m,%f:%l:%m"] = { "grep", "rg" },
-                ["%f::0,%l"] = { "find", "fd" },
-        },
-        -- Command mutation rules.
-        -- Hooks used to normalize shell tool output for the |quickfix| list.
-        -- Strings or function return values are injected after the executable and before other flags; functions return `nil` to skip. This occurs after expansion but before shell invocation.
-        modifiers = {
-                -- Appends flags to ensure output matches the efm above
-                find = "-printf '%p::0\\n'",
-                -- Conditional: only appends flags if user omitted them
-                -- Whitespace prefix on the return value is handled here
-                fd = function(cmd)
-                        if not cmd:match("--format") then
-                                return cmd .. ' --format="{}::0"'
-                        else
-                                return cmd
-                        end
-                end,
-        },
-        -- Command-specific syntax injection.
-        -- Maps command prefixes to |filetype| names for the quickfix buffer.
-        syntax = {},
+    -- Preferred user shell.
+    shell = vim.o.shell,
+    -- Extra flags to pass to the shell.
+    shell_flags = {},
+    -- Expand wildcard characters.
+    shell_expand = true,
+    -- Enable SIGTERM <C-c> for the quickfix window.
+    interrupt = true,
+    -- Enable the custom |quickfixtextfunc| and |syntax|.
+    -- 
+    -- WARNING: The conceal extmarks used for filename truncation can cause
+    --          the cursor to behave erratically, jumping left and right as
+    --          the length of the concealed region changes.
+    qf_format = true,
+    -- Width for filename padding and conceal truncation.
+    qf_pad = 34,
+    -- Map errorformat to a list of commands.
+    efm_rules = {
+        ["%f:%l:%c:%m,%f:%l:%m"] = { "grep", "rg" },
+        ["%f::0,%l"] = { "find", "fd" },
+    },
+    -- Command mutation rules.
+    -- Hooks used to normalize shell tool output for the |quickfix| list.
+    -- Strings or function return values are injected after the executable and before other flags; functions return `nil` to skip. This occurs after expansion but before shell invocation.
+    modifiers = {
+        -- Appends flags to ensure output matches the efm above
+        find = "-printf '%p::0\\n'",
+        -- Conditional: only appends flags if user omitted them
+        -- Whitespace prefix on the return value is handled here
+        fd = function(cmd)
+            if not cmd:match("--format") then
+                return cmd .. ' --format="{}::0"'
+            else
+                return cmd
+            end
+        end,
+    },
+    -- Command-specific syntax injection.
+    -- Maps command prefixes to |filetype| names for the quickfix buffer.
+    syntax = {},
 }
 ```
 
