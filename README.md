@@ -126,9 +126,7 @@ vim.g.cme = {
         -- Whitespace prefix on the return value is handled here
         fd = function(cmd)
             if not cmd:match("--format") then
-                return cmd .. ' --format="{}::0"'
-            else
-                return cmd
+                return ' --format="{}::0"'
             end
         end,
     },
