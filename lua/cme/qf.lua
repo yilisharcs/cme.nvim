@@ -85,10 +85,11 @@ function M.pretty(target_bufnr)
 
     vim.fn.matchadd("Conceal", [[\(^|| \)\|\(|| $\)]], 10, -1, { conceal = "" })
 
-    if not vim.g.cme.qf_format then
+    local config = require("cme").config
+    if not config.qf_format then
         goto skip_conceal
     end
-    local limit = vim.g.cme.qf_pad or 34
+    local limit = config.qf_pad or 34
     local line_count = vim.api.nvim_buf_line_count(bufnr)
     local start_row = is_cme and 2 or 0
     local end_row = is_cme and line_count - 2 or line_count - 1
@@ -159,7 +160,7 @@ function M.quickfixtextfunc(info)
             local is_tag = char == "\1"
             local qtype = (e.type == "" or is_tag) and "" or char:upper() .. "|"
 
-            local pad = vim.g.cme.qf_pad or 34
+            local pad = require("cme").config.qf_pad or 34
             local fname_width = vim.fn.strdisplaywidth(fname)
             if fname_width < pad then
                 fname = fname .. (" "):rep(pad - fname_width)

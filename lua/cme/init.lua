@@ -451,7 +451,6 @@ end
 ---@param config cme.Config Validated configuration table.
 function H.apply_config(config)
     CME.config = config
-    vim.g.cme = config
     H.create_autocommands()
     H.create_usercommands()
 

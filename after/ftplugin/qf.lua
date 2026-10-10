@@ -1,4 +1,6 @@
-if vim.g.cme.interrupt == true then
+local CME = require("cme")
+
+if CME.config and CME.config.interrupt == true then
     vim.keymap.set("n", "<C-c>", function()
         require("cme").kill(true)
     end, {
